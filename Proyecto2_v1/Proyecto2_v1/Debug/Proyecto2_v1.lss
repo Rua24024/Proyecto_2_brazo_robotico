@@ -1,0 +1,1746 @@
+
+Proyecto2_v1.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         000003c4  00800100  0000092c  000009c0  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         0000092c  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000005  008004c4  008004c4  00000d84  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  00000d84  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  00000db4  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000228  00000000  00000000  00000df8  2**3
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00001adf  00000000  00000000  00001020  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 00000a73  00000000  00000000  00002aff  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00000fee  00000000  00000000  00003572  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  000002dc  00000000  00000000  00004560  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000652  00000000  00000000  0000483c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    0000097c  00000000  00000000  00004e8e  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000128  00000000  00000000  0000580a  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 34 00 	jmp	0x68	; 0x68 <__ctors_end>
+   4:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+   8:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+   c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  10:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  14:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  18:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  1c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  20:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  24:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  28:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  2c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  30:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  34:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  38:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  3c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  40:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  44:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  48:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  4c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  50:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  54:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  58:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  5c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  60:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  64:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+
+00000068 <__ctors_end>:
+  68:	11 24       	eor	r1, r1
+  6a:	1f be       	out	0x3f, r1	; 63
+  6c:	cf ef       	ldi	r28, 0xFF	; 255
+  6e:	d8 e0       	ldi	r29, 0x08	; 8
+  70:	de bf       	out	0x3e, r29	; 62
+  72:	cd bf       	out	0x3d, r28	; 61
+
+00000074 <__do_copy_data>:
+  74:	14 e0       	ldi	r17, 0x04	; 4
+  76:	a0 e0       	ldi	r26, 0x00	; 0
+  78:	b1 e0       	ldi	r27, 0x01	; 1
+  7a:	ec e2       	ldi	r30, 0x2C	; 44
+  7c:	f9 e0       	ldi	r31, 0x09	; 9
+  7e:	02 c0       	rjmp	.+4      	; 0x84 <__do_copy_data+0x10>
+  80:	05 90       	lpm	r0, Z+
+  82:	0d 92       	st	X+, r0
+  84:	a4 3c       	cpi	r26, 0xC4	; 196
+  86:	b1 07       	cpc	r27, r17
+  88:	d9 f7       	brne	.-10     	; 0x80 <__do_copy_data+0xc>
+
+0000008a <__do_clear_bss>:
+  8a:	24 e0       	ldi	r18, 0x04	; 4
+  8c:	a4 ec       	ldi	r26, 0xC4	; 196
+  8e:	b4 e0       	ldi	r27, 0x04	; 4
+  90:	01 c0       	rjmp	.+2      	; 0x94 <.do_clear_bss_start>
+
+00000092 <.do_clear_bss_loop>:
+  92:	1d 92       	st	X+, r1
+
+00000094 <.do_clear_bss_start>:
+  94:	a9 3c       	cpi	r26, 0xC9	; 201
+  96:	b2 07       	cpc	r27, r18
+  98:	e1 f7       	brne	.-8      	; 0x92 <.do_clear_bss_loop>
+  9a:	0e 94 a9 02 	call	0x552	; 0x552 <main>
+  9e:	0c 94 94 04 	jmp	0x928	; 0x928 <_exit>
+
+000000a2 <__bad_interrupt>:
+  a2:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+000000a6 <ADC_init>:
+#include "ADC.h"
+
+void ADC_init(void)
+{
+	ADMUX = (1 << REFS0);
+  a6:	80 e4       	ldi	r24, 0x40	; 64
+  a8:	80 93 7c 00 	sts	0x007C, r24	; 0x80007c <__TEXT_REGION_LENGTH__+0x7f807c>
+
+	ADCSRA = (1 << ADEN)  |
+  ac:	86 e8       	ldi	r24, 0x86	; 134
+  ae:	80 93 7a 00 	sts	0x007A, r24	; 0x80007a <__TEXT_REGION_LENGTH__+0x7f807a>
+  b2:	08 95       	ret
+
+000000b4 <ADC_read>:
+	(1 << ADPS1);   // Prescaler 64
+}
+
+uint16_t ADC_read(uint8_t canal)
+{
+	ADMUX = (1 << REFS0) | (canal & 0x07);
+  b4:	87 70       	andi	r24, 0x07	; 7
+  b6:	80 64       	ori	r24, 0x40	; 64
+  b8:	80 93 7c 00 	sts	0x007C, r24	; 0x80007c <__TEXT_REGION_LENGTH__+0x7f807c>
+
+	// Descartar primera lectura al cambiar canal
+	ADCSRA |= (1 << ADSC);
+  bc:	ea e7       	ldi	r30, 0x7A	; 122
+  be:	f0 e0       	ldi	r31, 0x00	; 0
+  c0:	80 81       	ld	r24, Z
+  c2:	80 64       	ori	r24, 0x40	; 64
+  c4:	80 83       	st	Z, r24
+	while (ADCSRA & (1 << ADSC));
+  c6:	80 91 7a 00 	lds	r24, 0x007A	; 0x80007a <__TEXT_REGION_LENGTH__+0x7f807a>
+  ca:	86 fd       	sbrc	r24, 6
+  cc:	fc cf       	rjmp	.-8      	; 0xc6 <ADC_read+0x12>
+
+	ADCSRA |= (1 << ADSC);
+  ce:	ea e7       	ldi	r30, 0x7A	; 122
+  d0:	f0 e0       	ldi	r31, 0x00	; 0
+  d2:	80 81       	ld	r24, Z
+  d4:	80 64       	ori	r24, 0x40	; 64
+  d6:	80 83       	st	Z, r24
+	while (ADCSRA & (1 << ADSC));
+  d8:	80 91 7a 00 	lds	r24, 0x007A	; 0x80007a <__TEXT_REGION_LENGTH__+0x7f807a>
+  dc:	86 fd       	sbrc	r24, 6
+  de:	fc cf       	rjmp	.-8      	; 0xd8 <ADC_read+0x24>
+
+	return ADC;
+  e0:	80 91 78 00 	lds	r24, 0x0078	; 0x800078 <__TEXT_REGION_LENGTH__+0x7f8078>
+  e4:	90 91 79 00 	lds	r25, 0x0079	; 0x800079 <__TEXT_REGION_LENGTH__+0x7f8079>
+  e8:	08 95       	ret
+
+000000ea <LED_init>:
+#include "led.h"
+
+void LED_init(void)
+{
+	DDRD |= (1 << LED_MODO);
+  ea:	8a b1       	in	r24, 0x0a	; 10
+  ec:	80 64       	ori	r24, 0x40	; 64
+  ee:	8a b9       	out	0x0a, r24	; 10
+
+	// D6 = OC0A
+	TCCR0A = 0;
+  f0:	14 bc       	out	0x24, r1	; 36
+	TCCR0B = 0;
+  f2:	15 bc       	out	0x25, r1	; 37
+
+	// Fast PWM no invertido
+	TCCR0A |= (1 << COM0A1);
+  f4:	84 b5       	in	r24, 0x24	; 36
+  f6:	80 68       	ori	r24, 0x80	; 128
+  f8:	84 bd       	out	0x24, r24	; 36
+	TCCR0A |= (1 << WGM01) | (1 << WGM00);
+  fa:	84 b5       	in	r24, 0x24	; 36
+  fc:	83 60       	ori	r24, 0x03	; 3
+  fe:	84 bd       	out	0x24, r24	; 36
+
+	// Prescaler 64
+	TCCR0B |= (1 << CS01) | (1 << CS00);
+ 100:	85 b5       	in	r24, 0x25	; 37
+ 102:	83 60       	ori	r24, 0x03	; 3
+ 104:	85 bd       	out	0x25, r24	; 37
+
+	OCR0A = 0;
+ 106:	17 bc       	out	0x27, r1	; 39
+ 108:	08 95       	ret
+
+0000010a <LED_setModo>:
+}
+
+void LED_setModo(uint8_t modo)
+{
+	if (modo == MODO_MANUAL)
+ 10a:	81 11       	cpse	r24, r1
+ 10c:	02 c0       	rjmp	.+4      	; 0x112 <LED_setModo+0x8>
+	{
+		OCR0A = 0;      // LED apagado
+ 10e:	17 bc       	out	0x27, r1	; 39
+ 110:	08 95       	ret
+	}
+	else if (modo == MODO_EEPROM)
+ 112:	81 30       	cpi	r24, 0x01	; 1
+ 114:	19 f4       	brne	.+6      	; 0x11c <LED_setModo+0x12>
+	{
+		OCR0A = 128;    // Brillo medio
+ 116:	80 e8       	ldi	r24, 0x80	; 128
+ 118:	87 bd       	out	0x27, r24	; 39
+ 11a:	08 95       	ret
+	}
+	else if (modo == MODO_ADAFRUIT)
+ 11c:	82 30       	cpi	r24, 0x02	; 2
+ 11e:	11 f4       	brne	.+4      	; 0x124 <LED_setModo+0x1a>
+	{
+		OCR0A = 255;    // Brillo maximo
+ 120:	8f ef       	ldi	r24, 0xFF	; 255
+ 122:	87 bd       	out	0x27, r24	; 39
+ 124:	08 95       	ret
+
+00000126 <direccion_base>:
+#define OFFSET_ARTICULACION 4
+#define OFFSET_GARRA        5
+
+uint16_t direccion_base(uint8_t posicion)
+{
+	if (posicion > 3)
+ 126:	84 30       	cpi	r24, 0x04	; 4
+ 128:	08 f0       	brcs	.+2      	; 0x12c <direccion_base+0x6>
+	{
+		posicion = 0;
+ 12a:	80 e0       	ldi	r24, 0x00	; 0
+	}
+
+	return posicion * BLOQUE_POSICION;
+ 12c:	90 e0       	ldi	r25, 0x00	; 0
+ 12e:	9c 01       	movw	r18, r24
+ 130:	22 0f       	add	r18, r18
+ 132:	33 1f       	adc	r19, r19
+ 134:	82 0f       	add	r24, r18
+ 136:	93 1f       	adc	r25, r19
+ 138:	88 0f       	add	r24, r24
+ 13a:	99 1f       	adc	r25, r25
+}
+ 13c:	08 95       	ret
+
+0000013e <EEPROM_guardarRotativo>:
+
+void EEPROM_guardarRotativo(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_ROTATIVO;
+ 13e:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	eeprom_write_word((uint16_t*)dir, OCR1A);
+ 142:	60 91 88 00 	lds	r22, 0x0088	; 0x800088 <__TEXT_REGION_LENGTH__+0x7f8088>
+ 146:	70 91 89 00 	lds	r23, 0x0089	; 0x800089 <__TEXT_REGION_LENGTH__+0x7f8089>
+ 14a:	0e 94 7f 04 	call	0x8fe	; 0x8fe <eeprom_write_word>
+ 14e:	08 95       	ret
+
+00000150 <EEPROM_guardarBrazo>:
+}
+
+void EEPROM_guardarBrazo(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_BRAZO;
+ 150:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	eeprom_write_word((uint16_t*)dir, OCR1B);
+ 154:	60 91 8a 00 	lds	r22, 0x008A	; 0x80008a <__TEXT_REGION_LENGTH__+0x7f808a>
+ 158:	70 91 8b 00 	lds	r23, 0x008B	; 0x80008b <__TEXT_REGION_LENGTH__+0x7f808b>
+ 15c:	02 96       	adiw	r24, 0x02	; 2
+ 15e:	0e 94 7f 04 	call	0x8fe	; 0x8fe <eeprom_write_word>
+ 162:	08 95       	ret
+
+00000164 <EEPROM_guardarArticulacion>:
+}
+
+void EEPROM_guardarArticulacion(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_ARTICULACION;
+ 164:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	eeprom_write_byte((uint8_t*)dir, OCR2A);
+ 168:	60 91 b3 00 	lds	r22, 0x00B3	; 0x8000b3 <__TEXT_REGION_LENGTH__+0x7f80b3>
+ 16c:	04 96       	adiw	r24, 0x04	; 4
+ 16e:	0e 94 71 04 	call	0x8e2	; 0x8e2 <eeprom_write_byte>
+ 172:	08 95       	ret
+
+00000174 <EEPROM_guardarGarra>:
+}
+
+void EEPROM_guardarGarra(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_GARRA;
+ 174:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	eeprom_write_byte((uint8_t*)dir, OCR2B);
+ 178:	60 91 b4 00 	lds	r22, 0x00B4	; 0x8000b4 <__TEXT_REGION_LENGTH__+0x7f80b4>
+ 17c:	05 96       	adiw	r24, 0x05	; 5
+ 17e:	0e 94 71 04 	call	0x8e2	; 0x8e2 <eeprom_write_byte>
+ 182:	08 95       	ret
+
+00000184 <EEPROM_guardarTodos>:
+}
+
+void EEPROM_guardarTodos(uint8_t posicion)
+{
+ 184:	cf 93       	push	r28
+ 186:	c8 2f       	mov	r28, r24
+	EEPROM_guardarRotativo(posicion);
+ 188:	0e 94 9f 00 	call	0x13e	; 0x13e <EEPROM_guardarRotativo>
+	EEPROM_guardarBrazo(posicion);
+ 18c:	8c 2f       	mov	r24, r28
+ 18e:	0e 94 a8 00 	call	0x150	; 0x150 <EEPROM_guardarBrazo>
+	EEPROM_guardarArticulacion(posicion);
+ 192:	8c 2f       	mov	r24, r28
+ 194:	0e 94 b2 00 	call	0x164	; 0x164 <EEPROM_guardarArticulacion>
+	EEPROM_guardarGarra(posicion);
+ 198:	8c 2f       	mov	r24, r28
+ 19a:	0e 94 ba 00 	call	0x174	; 0x174 <EEPROM_guardarGarra>
+}
+ 19e:	cf 91       	pop	r28
+ 1a0:	08 95       	ret
+
+000001a2 <EEPROM_cargarRotativo>:
+
+void EEPROM_cargarRotativo(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_ROTATIVO;
+ 1a2:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	OCR1A = eeprom_read_word((uint16_t*)dir);
+ 1a6:	0e 94 6b 04 	call	0x8d6	; 0x8d6 <eeprom_read_word>
+ 1aa:	90 93 89 00 	sts	0x0089, r25	; 0x800089 <__TEXT_REGION_LENGTH__+0x7f8089>
+ 1ae:	80 93 88 00 	sts	0x0088, r24	; 0x800088 <__TEXT_REGION_LENGTH__+0x7f8088>
+ 1b2:	08 95       	ret
+
+000001b4 <EEPROM_cargarBrazo>:
+}
+
+void EEPROM_cargarBrazo(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_BRAZO;
+ 1b4:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	OCR1B = eeprom_read_word((uint16_t*)dir);
+ 1b8:	02 96       	adiw	r24, 0x02	; 2
+ 1ba:	0e 94 6b 04 	call	0x8d6	; 0x8d6 <eeprom_read_word>
+ 1be:	90 93 8b 00 	sts	0x008B, r25	; 0x80008b <__TEXT_REGION_LENGTH__+0x7f808b>
+ 1c2:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <__TEXT_REGION_LENGTH__+0x7f808a>
+ 1c6:	08 95       	ret
+
+000001c8 <EEPROM_cargarArticulacion>:
+}
+
+void EEPROM_cargarArticulacion(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_ARTICULACION;
+ 1c8:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	OCR2A = eeprom_read_byte((uint8_t*)dir);
+ 1cc:	04 96       	adiw	r24, 0x04	; 4
+ 1ce:	0e 94 63 04 	call	0x8c6	; 0x8c6 <eeprom_read_byte>
+ 1d2:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <__TEXT_REGION_LENGTH__+0x7f80b3>
+ 1d6:	08 95       	ret
+
+000001d8 <EEPROM_cargarGarra>:
+}
+
+void EEPROM_cargarGarra(uint8_t posicion)
+{
+	uint16_t dir = direccion_base(posicion) + OFFSET_GARRA;
+ 1d8:	0e 94 93 00 	call	0x126	; 0x126 <direccion_base>
+	OCR2B = eeprom_read_byte((uint8_t*)dir);
+ 1dc:	05 96       	adiw	r24, 0x05	; 5
+ 1de:	0e 94 63 04 	call	0x8c6	; 0x8c6 <eeprom_read_byte>
+ 1e2:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <__TEXT_REGION_LENGTH__+0x7f80b4>
+ 1e6:	08 95       	ret
+
+000001e8 <EEPROM_cargarTodos>:
+}
+
+void EEPROM_cargarTodos(uint8_t posicion)
+{
+ 1e8:	cf 93       	push	r28
+ 1ea:	c8 2f       	mov	r28, r24
+	EEPROM_cargarRotativo(posicion);
+ 1ec:	0e 94 d1 00 	call	0x1a2	; 0x1a2 <EEPROM_cargarRotativo>
+	EEPROM_cargarBrazo(posicion);
+ 1f0:	8c 2f       	mov	r24, r28
+ 1f2:	0e 94 da 00 	call	0x1b4	; 0x1b4 <EEPROM_cargarBrazo>
+	EEPROM_cargarArticulacion(posicion);
+ 1f6:	8c 2f       	mov	r24, r28
+ 1f8:	0e 94 e4 00 	call	0x1c8	; 0x1c8 <EEPROM_cargarArticulacion>
+	EEPROM_cargarGarra(posicion);
+ 1fc:	8c 2f       	mov	r24, r28
+ 1fe:	0e 94 ec 00 	call	0x1d8	; 0x1d8 <EEPROM_cargarGarra>
+ 202:	cf 91       	pop	r28
+ 204:	08 95       	ret
+
+00000206 <revisar_boton>:
+
+	sei();
+}
+
+void revisar_boton(void)
+{
+ 206:	cf 93       	push	r28
+ 208:	df 93       	push	r29
+	static uint8_t boton_anterior = 1;
+	static uint8_t boton_bloqueado = 0;
+	static uint16_t rebote = 0;
+
+	uint8_t boton_actual = (PIND & (1 << BOTON_MODO)) ? 1 : 0;
+ 20a:	c9 b1       	in	r28, 0x09	; 9
+ 20c:	dc 2f       	mov	r29, r28
+ 20e:	dd 1f       	adc	r29, r29
+ 210:	dd 27       	eor	r29, r29
+ 212:	dd 1f       	adc	r29, r29
+
+	if (rebote > 0)
+ 214:	80 91 c6 04 	lds	r24, 0x04C6	; 0x8004c6 <rebote.1726>
+ 218:	90 91 c7 04 	lds	r25, 0x04C7	; 0x8004c7 <rebote.1726+0x1>
+ 21c:	00 97       	sbiw	r24, 0x00	; 0
+ 21e:	31 f0       	breq	.+12     	; 0x22c <revisar_boton+0x26>
+	{
+		rebote--;
+ 220:	01 97       	sbiw	r24, 0x01	; 1
+ 222:	90 93 c7 04 	sts	0x04C7, r25	; 0x8004c7 <rebote.1726+0x1>
+ 226:	80 93 c6 04 	sts	0x04C6, r24	; 0x8004c6 <rebote.1726>
+		return;
+ 22a:	3c c0       	rjmp	.+120    	; 0x2a4 <revisar_boton+0x9e>
+	}
+
+	if ((boton_actual == 0) && (boton_anterior == 1) && (boton_bloqueado == 0))
+ 22c:	cc 23       	and	r28, r28
+ 22e:	a4 f1       	brlt	.+104    	; 0x298 <revisar_boton+0x92>
+ 230:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 234:	81 30       	cpi	r24, 0x01	; 1
+ 236:	81 f5       	brne	.+96     	; 0x298 <revisar_boton+0x92>
+ 238:	80 91 c5 04 	lds	r24, 0x04C5	; 0x8004c5 <boton_bloqueado.1725>
+ 23c:	81 11       	cpse	r24, r1
+ 23e:	2c c0       	rjmp	.+88     	; 0x298 <revisar_boton+0x92>
+	{
+		boton_bloqueado = 1;
+ 240:	81 e0       	ldi	r24, 0x01	; 1
+ 242:	80 93 c5 04 	sts	0x04C5, r24	; 0x8004c5 <boton_bloqueado.1725>
+		rebote = 800;
+ 246:	80 e2       	ldi	r24, 0x20	; 32
+ 248:	93 e0       	ldi	r25, 0x03	; 3
+ 24a:	90 93 c7 04 	sts	0x04C7, r25	; 0x8004c7 <rebote.1726+0x1>
+ 24e:	80 93 c6 04 	sts	0x04C6, r24	; 0x8004c6 <rebote.1726>
+
+		modo++;
+ 252:	80 91 c8 04 	lds	r24, 0x04C8	; 0x8004c8 <modo>
+ 256:	8f 5f       	subi	r24, 0xFF	; 255
+ 258:	80 93 c8 04 	sts	0x04C8, r24	; 0x8004c8 <modo>
+
+		if (modo > MODO_ADAFRUIT)
+ 25c:	83 30       	cpi	r24, 0x03	; 3
+ 25e:	10 f0       	brcs	.+4      	; 0x264 <revisar_boton+0x5e>
+		{
+			modo = MODO_MANUAL;
+ 260:	10 92 c8 04 	sts	0x04C8, r1	; 0x8004c8 <modo>
+		}
+
+		if (modo == MODO_MANUAL)
+ 264:	80 91 c8 04 	lds	r24, 0x04C8	; 0x8004c8 <modo>
+ 268:	81 11       	cpse	r24, r1
+ 26a:	05 c0       	rjmp	.+10     	; 0x276 <revisar_boton+0x70>
+		{
+			UART_writeText("\r\nModo manual\r\n");
+ 26c:	81 e0       	ldi	r24, 0x01	; 1
+ 26e:	91 e0       	ldi	r25, 0x01	; 1
+ 270:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 274:	11 c0       	rjmp	.+34     	; 0x298 <revisar_boton+0x92>
+		}
+		else if (modo == MODO_EEPROM)
+ 276:	81 30       	cpi	r24, 0x01	; 1
+ 278:	49 f4       	brne	.+18     	; 0x28c <revisar_boton+0x86>
+		{
+			UART_writeText("\r\nModo EEPROM\r\n");
+ 27a:	81 e1       	ldi	r24, 0x11	; 17
+ 27c:	91 e0       	ldi	r25, 0x01	; 1
+ 27e:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+			UART_writeText("Esperando comando de carga...\r\n");
+ 282:	81 e2       	ldi	r24, 0x21	; 33
+ 284:	91 e0       	ldi	r25, 0x01	; 1
+ 286:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 28a:	06 c0       	rjmp	.+12     	; 0x298 <revisar_boton+0x92>
+		}
+		else if (modo == MODO_ADAFRUIT)
+ 28c:	82 30       	cpi	r24, 0x02	; 2
+ 28e:	21 f4       	brne	.+8      	; 0x298 <revisar_boton+0x92>
+		{
+			UART_writeText("\r\nModo Adafruit/UART\r\n");
+ 290:	81 e4       	ldi	r24, 0x41	; 65
+ 292:	91 e0       	ldi	r25, 0x01	; 1
+ 294:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+		}
+	}
+
+	if (boton_actual == 1)
+ 298:	cc 23       	and	r28, r28
+ 29a:	14 f4       	brge	.+4      	; 0x2a0 <revisar_boton+0x9a>
+	{
+		boton_bloqueado = 0;
+ 29c:	10 92 c5 04 	sts	0x04C5, r1	; 0x8004c5 <boton_bloqueado.1725>
+	}
+
+	boton_anterior = boton_actual;
+ 2a0:	d0 93 00 01 	sts	0x0100, r29	; 0x800100 <__DATA_REGION_ORIGIN__>
+}
+ 2a4:	df 91       	pop	r29
+ 2a6:	cf 91       	pop	r28
+ 2a8:	08 95       	ret
+
+000002aa <modo_adafruit>:
+		revisar_comandos_eeprom();
+	}
+}
+
+void modo_adafruit(void)
+{
+ 2aa:	cf 93       	push	r28
+	if (UART_available())
+ 2ac:	0e 94 23 04 	call	0x846	; 0x846 <UART_available>
+ 2b0:	88 23       	and	r24, r24
+ 2b2:	21 f1       	breq	.+72     	; 0x2fc <modo_adafruit+0x52>
+	{
+		char servo = UART_readChar();
+ 2b4:	0e 94 2b 04 	call	0x856	; 0x856 <UART_readChar>
+ 2b8:	c8 2f       	mov	r28, r24
+
+		while (!UART_available());
+ 2ba:	0e 94 23 04 	call	0x846	; 0x846 <UART_available>
+ 2be:	88 23       	and	r24, r24
+ 2c0:	e1 f3       	breq	.-8      	; 0x2ba <modo_adafruit+0x10>
+		uint8_t valor = UART_readChar();
+ 2c2:	0e 94 2b 04 	call	0x856	; 0x856 <UART_readChar>
+
+		if (servo == '1')
+ 2c6:	c1 33       	cpi	r28, 0x31	; 49
+ 2c8:	29 f4       	brne	.+10     	; 0x2d4 <modo_adafruit+0x2a>
+		{
+			PWM_writeServo8(SERVO_1, valor); // Rotativo D9
+ 2ca:	68 2f       	mov	r22, r24
+ 2cc:	81 e0       	ldi	r24, 0x01	; 1
+ 2ce:	0e 94 8b 03 	call	0x716	; 0x716 <PWM_writeServo8>
+ 2d2:	14 c0       	rjmp	.+40     	; 0x2fc <modo_adafruit+0x52>
+		}
+		else if (servo == '2')
+ 2d4:	c2 33       	cpi	r28, 0x32	; 50
+ 2d6:	29 f4       	brne	.+10     	; 0x2e2 <modo_adafruit+0x38>
+		{
+			PWM_writeServo8(SERVO_2, valor); // Brazo D10
+ 2d8:	68 2f       	mov	r22, r24
+ 2da:	82 e0       	ldi	r24, 0x02	; 2
+ 2dc:	0e 94 8b 03 	call	0x716	; 0x716 <PWM_writeServo8>
+ 2e0:	0d c0       	rjmp	.+26     	; 0x2fc <modo_adafruit+0x52>
+		}
+		else if (servo == '3')
+ 2e2:	c3 33       	cpi	r28, 0x33	; 51
+ 2e4:	29 f4       	brne	.+10     	; 0x2f0 <modo_adafruit+0x46>
+		{
+			PWM_writeServo8(SERVO_3, valor); // Articulacion D11
+ 2e6:	68 2f       	mov	r22, r24
+ 2e8:	83 e0       	ldi	r24, 0x03	; 3
+ 2ea:	0e 94 8b 03 	call	0x716	; 0x716 <PWM_writeServo8>
+ 2ee:	06 c0       	rjmp	.+12     	; 0x2fc <modo_adafruit+0x52>
+		}
+		else if (servo == '4')
+ 2f0:	c4 33       	cpi	r28, 0x34	; 52
+ 2f2:	21 f4       	brne	.+8      	; 0x2fc <modo_adafruit+0x52>
+		{
+			PWM_writeServo8(SERVO_4, valor); // Garra D3
+ 2f4:	68 2f       	mov	r22, r24
+ 2f6:	84 e0       	ldi	r24, 0x04	; 4
+ 2f8:	0e 94 8b 03 	call	0x716	; 0x716 <PWM_writeServo8>
+		}
+	}
+}
+ 2fc:	cf 91       	pop	r28
+ 2fe:	08 95       	ret
+
+00000300 <revisar_comandos_eeprom>:
+
+void revisar_comandos_eeprom(void)
+{
+	static char comando = 0;
+
+	char dato = UART_readChar();
+ 300:	0e 94 2b 04 	call	0x856	; 0x856 <UART_readChar>
+
+	if (dato == '\r' || dato == '\n')
+ 304:	8d 30       	cpi	r24, 0x0D	; 13
+ 306:	09 f4       	brne	.+2      	; 0x30a <revisar_comandos_eeprom+0xa>
+ 308:	74 c0       	rjmp	.+232    	; 0x3f2 <revisar_comandos_eeprom+0xf2>
+ 30a:	8a 30       	cpi	r24, 0x0A	; 10
+ 30c:	09 f4       	brne	.+2      	; 0x310 <revisar_comandos_eeprom+0x10>
+ 30e:	71 c0       	rjmp	.+226    	; 0x3f2 <revisar_comandos_eeprom+0xf2>
+	{
+		return;
+	}
+
+	if (comando == 0)
+ 310:	90 91 c4 04 	lds	r25, 0x04C4	; 0x8004c4 <__data_end>
+ 314:	91 11       	cpse	r25, r1
+ 316:	03 c0       	rjmp	.+6      	; 0x31e <revisar_comandos_eeprom+0x1e>
+	{
+		comando = dato;
+ 318:	80 93 c4 04 	sts	0x04C4, r24	; 0x8004c4 <__data_end>
+		return;
+ 31c:	08 95       	ret
+	}
+
+	char numero = dato;
+
+	if (numero < '1' || numero > '4')
+ 31e:	81 53       	subi	r24, 0x31	; 49
+ 320:	84 30       	cpi	r24, 0x04	; 4
+ 322:	38 f0       	brcs	.+14     	; 0x332 <revisar_comandos_eeprom+0x32>
+	{
+		UART_writeText("\r\nPosicion invalida. Use 1, 2, 3 o 4\r\n");
+ 324:	88 e5       	ldi	r24, 0x58	; 88
+ 326:	91 e0       	ldi	r25, 0x01	; 1
+ 328:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+		comando = 0;
+ 32c:	10 92 c4 04 	sts	0x04C4, r1	; 0x8004c4 <__data_end>
+		return;
+ 330:	08 95       	ret
+	}
+
+	uint8_t posicion = numero - '1';
+
+	if (comando == 'R')
+ 332:	92 35       	cpi	r25, 0x52	; 82
+ 334:	39 f4       	brne	.+14     	; 0x344 <revisar_comandos_eeprom+0x44>
+	{
+		EEPROM_guardarRotativo(posicion);
+ 336:	0e 94 9f 00 	call	0x13e	; 0x13e <EEPROM_guardarRotativo>
+		UART_writeText("\r\nRotativo guardado\r\n");
+ 33a:	8f e7       	ldi	r24, 0x7F	; 127
+ 33c:	91 e0       	ldi	r25, 0x01	; 1
+ 33e:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 342:	55 c0       	rjmp	.+170    	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'B')
+ 344:	92 34       	cpi	r25, 0x42	; 66
+ 346:	39 f4       	brne	.+14     	; 0x356 <revisar_comandos_eeprom+0x56>
+	{
+		EEPROM_guardarBrazo(posicion);
+ 348:	0e 94 a8 00 	call	0x150	; 0x150 <EEPROM_guardarBrazo>
+		UART_writeText("\r\nBrazo guardado\r\n");
+ 34c:	85 e9       	ldi	r24, 0x95	; 149
+ 34e:	91 e0       	ldi	r25, 0x01	; 1
+ 350:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 354:	4c c0       	rjmp	.+152    	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'A')
+ 356:	91 34       	cpi	r25, 0x41	; 65
+ 358:	39 f4       	brne	.+14     	; 0x368 <revisar_comandos_eeprom+0x68>
+	{
+		EEPROM_guardarArticulacion(posicion);
+ 35a:	0e 94 b2 00 	call	0x164	; 0x164 <EEPROM_guardarArticulacion>
+		UART_writeText("\r\nArticulacion guardada\r\n");
+ 35e:	88 ea       	ldi	r24, 0xA8	; 168
+ 360:	91 e0       	ldi	r25, 0x01	; 1
+ 362:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 366:	43 c0       	rjmp	.+134    	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'G')
+ 368:	97 34       	cpi	r25, 0x47	; 71
+ 36a:	39 f4       	brne	.+14     	; 0x37a <revisar_comandos_eeprom+0x7a>
+	{
+		EEPROM_guardarGarra(posicion);
+ 36c:	0e 94 ba 00 	call	0x174	; 0x174 <EEPROM_guardarGarra>
+		UART_writeText("\r\nGarra guardada\r\n");
+ 370:	82 ec       	ldi	r24, 0xC2	; 194
+ 372:	91 e0       	ldi	r25, 0x01	; 1
+ 374:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 378:	3a c0       	rjmp	.+116    	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'T')
+ 37a:	94 35       	cpi	r25, 0x54	; 84
+ 37c:	39 f4       	brne	.+14     	; 0x38c <revisar_comandos_eeprom+0x8c>
+	{
+		EEPROM_guardarTodos(posicion);
+ 37e:	0e 94 c2 00 	call	0x184	; 0x184 <EEPROM_guardarTodos>
+		UART_writeText("\r\nTodos guardados\r\n");
+ 382:	85 ed       	ldi	r24, 0xD5	; 213
+ 384:	91 e0       	ldi	r25, 0x01	; 1
+ 386:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 38a:	31 c0       	rjmp	.+98     	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'r')
+ 38c:	92 37       	cpi	r25, 0x72	; 114
+ 38e:	39 f4       	brne	.+14     	; 0x39e <revisar_comandos_eeprom+0x9e>
+	{
+		EEPROM_cargarRotativo(posicion);
+ 390:	0e 94 d1 00 	call	0x1a2	; 0x1a2 <EEPROM_cargarRotativo>
+		UART_writeText("\r\nRotativo cargado\r\n");
+ 394:	89 ee       	ldi	r24, 0xE9	; 233
+ 396:	91 e0       	ldi	r25, 0x01	; 1
+ 398:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 39c:	28 c0       	rjmp	.+80     	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'b')
+ 39e:	92 36       	cpi	r25, 0x62	; 98
+ 3a0:	39 f4       	brne	.+14     	; 0x3b0 <revisar_comandos_eeprom+0xb0>
+	{
+		EEPROM_cargarBrazo(posicion);
+ 3a2:	0e 94 da 00 	call	0x1b4	; 0x1b4 <EEPROM_cargarBrazo>
+		UART_writeText("\r\nBrazo cargado\r\n");
+ 3a6:	8e ef       	ldi	r24, 0xFE	; 254
+ 3a8:	91 e0       	ldi	r25, 0x01	; 1
+ 3aa:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 3ae:	1f c0       	rjmp	.+62     	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'a')
+ 3b0:	91 36       	cpi	r25, 0x61	; 97
+ 3b2:	39 f4       	brne	.+14     	; 0x3c2 <revisar_comandos_eeprom+0xc2>
+	{
+		EEPROM_cargarArticulacion(posicion);
+ 3b4:	0e 94 e4 00 	call	0x1c8	; 0x1c8 <EEPROM_cargarArticulacion>
+		UART_writeText("\r\nArticulacion cargada\r\n");
+ 3b8:	80 e1       	ldi	r24, 0x10	; 16
+ 3ba:	92 e0       	ldi	r25, 0x02	; 2
+ 3bc:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 3c0:	16 c0       	rjmp	.+44     	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 'g')
+ 3c2:	97 36       	cpi	r25, 0x67	; 103
+ 3c4:	39 f4       	brne	.+14     	; 0x3d4 <revisar_comandos_eeprom+0xd4>
+	{
+		EEPROM_cargarGarra(posicion);
+ 3c6:	0e 94 ec 00 	call	0x1d8	; 0x1d8 <EEPROM_cargarGarra>
+		UART_writeText("\r\nGarra cargada\r\n");
+ 3ca:	89 e2       	ldi	r24, 0x29	; 41
+ 3cc:	92 e0       	ldi	r25, 0x02	; 2
+ 3ce:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 3d2:	0d c0       	rjmp	.+26     	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else if (comando == 't')
+ 3d4:	94 37       	cpi	r25, 0x74	; 116
+ 3d6:	39 f4       	brne	.+14     	; 0x3e6 <revisar_comandos_eeprom+0xe6>
+	{
+		EEPROM_cargarTodos(posicion);
+ 3d8:	0e 94 f4 00 	call	0x1e8	; 0x1e8 <EEPROM_cargarTodos>
+		UART_writeText("\r\nTodos cargados\r\n");
+ 3dc:	8b e3       	ldi	r24, 0x3B	; 59
+ 3de:	92 e0       	ldi	r25, 0x02	; 2
+ 3e0:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 3e4:	04 c0       	rjmp	.+8      	; 0x3ee <revisar_comandos_eeprom+0xee>
+	}
+	else
+	{
+		UART_writeText("\r\nComando invalido\r\n");
+ 3e6:	8e e4       	ldi	r24, 0x4E	; 78
+ 3e8:	92 e0       	ldi	r25, 0x02	; 2
+ 3ea:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	}
+
+	comando = 0;
+ 3ee:	10 92 c4 04 	sts	0x04C4, r1	; 0x8004c4 <__data_end>
+ 3f2:	08 95       	ret
+
+000003f4 <modo_manual>:
+
+	boton_anterior = boton_actual;
+}
+
+void modo_manual(void)
+{
+ 3f4:	cf 92       	push	r12
+ 3f6:	df 92       	push	r13
+ 3f8:	ef 92       	push	r14
+ 3fa:	ff 92       	push	r15
+ 3fc:	0f 93       	push	r16
+ 3fe:	1f 93       	push	r17
+ 400:	cf 93       	push	r28
+ 402:	df 93       	push	r29
+	uint16_t pot1 = ADC_read(POT_1);
+ 404:	80 e0       	ldi	r24, 0x00	; 0
+ 406:	0e 94 5a 00 	call	0xb4	; 0xb4 <ADC_read>
+ 40a:	6c 01       	movw	r12, r24
+	uint16_t pot2 = ADC_read(POT_2);
+ 40c:	81 e0       	ldi	r24, 0x01	; 1
+ 40e:	0e 94 5a 00 	call	0xb4	; 0xb4 <ADC_read>
+ 412:	7c 01       	movw	r14, r24
+	uint16_t pot3 = ADC_read(POT_3);
+ 414:	82 e0       	ldi	r24, 0x02	; 2
+ 416:	0e 94 5a 00 	call	0xb4	; 0xb4 <ADC_read>
+ 41a:	8c 01       	movw	r16, r24
+	uint16_t pot4 = ADC_read(POT_4);
+ 41c:	83 e0       	ldi	r24, 0x03	; 3
+ 41e:	0e 94 5a 00 	call	0xb4	; 0xb4 <ADC_read>
+ 422:	ec 01       	movw	r28, r24
+
+	PWM_writeServo(SERVO_1, pot1);
+ 424:	b6 01       	movw	r22, r12
+ 426:	81 e0       	ldi	r24, 0x01	; 1
+ 428:	0e 94 1d 03 	call	0x63a	; 0x63a <PWM_writeServo>
+	PWM_writeServo(SERVO_2, pot2);
+ 42c:	b7 01       	movw	r22, r14
+ 42e:	82 e0       	ldi	r24, 0x02	; 2
+ 430:	0e 94 1d 03 	call	0x63a	; 0x63a <PWM_writeServo>
+	PWM_writeServo(SERVO_3, pot3);
+ 434:	b8 01       	movw	r22, r16
+ 436:	83 e0       	ldi	r24, 0x03	; 3
+ 438:	0e 94 1d 03 	call	0x63a	; 0x63a <PWM_writeServo>
+	PWM_writeServo(SERVO_4, pot4);
+ 43c:	be 01       	movw	r22, r28
+ 43e:	84 e0       	ldi	r24, 0x04	; 4
+ 440:	0e 94 1d 03 	call	0x63a	; 0x63a <PWM_writeServo>
+
+	if (UART_available())
+ 444:	0e 94 23 04 	call	0x846	; 0x846 <UART_available>
+ 448:	81 11       	cpse	r24, r1
+	{
+		revisar_comandos_eeprom();
+ 44a:	0e 94 80 01 	call	0x300	; 0x300 <revisar_comandos_eeprom>
+	}
+}
+ 44e:	df 91       	pop	r29
+ 450:	cf 91       	pop	r28
+ 452:	1f 91       	pop	r17
+ 454:	0f 91       	pop	r16
+ 456:	ff 90       	pop	r15
+ 458:	ef 90       	pop	r14
+ 45a:	df 90       	pop	r13
+ 45c:	cf 90       	pop	r12
+ 45e:	08 95       	ret
+
+00000460 <modo_eeprom>:
+
+void modo_eeprom(void)
+{
+	if (UART_available())
+ 460:	0e 94 23 04 	call	0x846	; 0x846 <UART_available>
+ 464:	81 11       	cpse	r24, r1
+	{
+		revisar_comandos_eeprom();
+ 466:	0e 94 80 01 	call	0x300	; 0x300 <revisar_comandos_eeprom>
+ 46a:	08 95       	ret
+
+0000046c <mostrarComandos>:
+	comando = 0;
+}
+
+void mostrarComandos(void)
+{
+	UART_writeText(" BRAZO ROBOTICO\r\n");
+ 46c:	83 e6       	ldi	r24, 0x63	; 99
+ 46e:	92 e0       	ldi	r25, 0x02	; 2
+ 470:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+
+	UART_writeText("\r\nMODOS:\r\n");
+ 474:	85 e7       	ldi	r24, 0x75	; 117
+ 476:	92 e0       	ldi	r25, 0x02	; 2
+ 478:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("LED apagado -> Manual\r\n");
+ 47c:	80 e8       	ldi	r24, 0x80	; 128
+ 47e:	92 e0       	ldi	r25, 0x02	; 2
+ 480:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("LED medio   -> EEPROM\r\n");
+ 484:	88 e9       	ldi	r24, 0x98	; 152
+ 486:	92 e0       	ldi	r25, 0x02	; 2
+ 488:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("LED maximo  -> Adafruit\r\n");
+ 48c:	80 eb       	ldi	r24, 0xB0	; 176
+ 48e:	92 e0       	ldi	r25, 0x02	; 2
+ 490:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+
+	UART_writeText("\r\nCONTROL MANUAL:\r\n");
+ 494:	8a ec       	ldi	r24, 0xCA	; 202
+ 496:	92 e0       	ldi	r25, 0x02	; 2
+ 498:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("A0 -> Rotativo \r\n");
+ 49c:	8e ed       	ldi	r24, 0xDE	; 222
+ 49e:	92 e0       	ldi	r25, 0x02	; 2
+ 4a0:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("A1 -> Brazo \r\n");
+ 4a4:	80 ef       	ldi	r24, 0xF0	; 240
+ 4a6:	92 e0       	ldi	r25, 0x02	; 2
+ 4a8:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("A2 -> Articulacion \r\n");
+ 4ac:	8f ef       	ldi	r24, 0xFF	; 255
+ 4ae:	92 e0       	ldi	r25, 0x02	; 2
+ 4b0:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("A3 -> Garra \r\n");
+ 4b4:	85 e1       	ldi	r24, 0x15	; 21
+ 4b6:	93 e0       	ldi	r25, 0x03	; 3
+ 4b8:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+
+	UART_writeText("\r\nGUARDAR EEPROM:\r\n");
+ 4bc:	84 e2       	ldi	r24, 0x24	; 36
+ 4be:	93 e0       	ldi	r25, 0x03	; 3
+ 4c0:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("R1 R2 R3 R4 -> Guardar rotativo\r\n");
+ 4c4:	88 e3       	ldi	r24, 0x38	; 56
+ 4c6:	93 e0       	ldi	r25, 0x03	; 3
+ 4c8:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("B1 B2 B3 B4 -> Guardar brazo\r\n");
+ 4cc:	8a e5       	ldi	r24, 0x5A	; 90
+ 4ce:	93 e0       	ldi	r25, 0x03	; 3
+ 4d0:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("A1 A2 A3 A4 -> Guardar articulacion\r\n");
+ 4d4:	89 e7       	ldi	r24, 0x79	; 121
+ 4d6:	93 e0       	ldi	r25, 0x03	; 3
+ 4d8:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("G1 G2 G3 G4 -> Guardar garra\r\n");
+ 4dc:	8f e9       	ldi	r24, 0x9F	; 159
+ 4de:	93 e0       	ldi	r25, 0x03	; 3
+ 4e0:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("T1 T2 T3 T4 -> Guardar todos\r\n");
+ 4e4:	8e eb       	ldi	r24, 0xBE	; 190
+ 4e6:	93 e0       	ldi	r25, 0x03	; 3
+ 4e8:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+
+	UART_writeText("\r\nCARGAR EEPROM:\r\n");
+ 4ec:	8d ed       	ldi	r24, 0xDD	; 221
+ 4ee:	93 e0       	ldi	r25, 0x03	; 3
+ 4f0:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("r1 r2 r3 r4 -> Cargar rotativo\r\n");
+ 4f4:	80 ef       	ldi	r24, 0xF0	; 240
+ 4f6:	93 e0       	ldi	r25, 0x03	; 3
+ 4f8:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("b1 b2 b3 b4 -> Cargar brazo\r\n");
+ 4fc:	81 e1       	ldi	r24, 0x11	; 17
+ 4fe:	94 e0       	ldi	r25, 0x04	; 4
+ 500:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("a1 a2 a3 a4 -> Cargar articulacion\r\n");
+ 504:	8f e2       	ldi	r24, 0x2F	; 47
+ 506:	94 e0       	ldi	r25, 0x04	; 4
+ 508:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("g1 g2 g3 g4 -> Cargar garra\r\n");
+ 50c:	84 e5       	ldi	r24, 0x54	; 84
+ 50e:	94 e0       	ldi	r25, 0x04	; 4
+ 510:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+	UART_writeText("t1 t2 t3 t4 -> Cargar todos\r\n");
+ 514:	82 e7       	ldi	r24, 0x72	; 114
+ 516:	94 e0       	ldi	r25, 0x04	; 4
+ 518:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+
+	UART_writeText("\r\nADAFRUIT IO:\r\n");
+ 51c:	80 e9       	ldi	r24, 0x90	; 144
+ 51e:	94 e0       	ldi	r25, 0x04	; 4
+ 520:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+
+	UART_writeText("\r\n==============================\r\n");
+ 524:	81 ea       	ldi	r24, 0xA1	; 161
+ 526:	94 e0       	ldi	r25, 0x04	; 4
+ 528:	0e 94 10 04 	call	0x820	; 0x820 <UART_writeText>
+ 52c:	08 95       	ret
+
+0000052e <setup>:
+/****************************************/
+// NON-Interrupt subroutines
+
+void setup(void)
+{
+	ADC_init();
+ 52e:	0e 94 53 00 	call	0xa6	; 0xa6 <ADC_init>
+	PWM_init();
+ 532:	0e 94 c5 02 	call	0x58a	; 0x58a <PWM_init>
+	UART_init();
+ 536:	0e 94 fd 03 	call	0x7fa	; 0x7fa <UART_init>
+	LED_init();
+ 53a:	0e 94 75 00 	call	0xea	; 0xea <LED_init>
+
+	DDRD &= ~(1 << BOTON_MODO);
+ 53e:	8a b1       	in	r24, 0x0a	; 10
+ 540:	8f 77       	andi	r24, 0x7F	; 127
+ 542:	8a b9       	out	0x0a, r24	; 10
+	PORTD |= (1 << BOTON_MODO);
+ 544:	8b b1       	in	r24, 0x0b	; 11
+ 546:	80 68       	ori	r24, 0x80	; 128
+ 548:	8b b9       	out	0x0b, r24	; 11
+
+	mostrarComandos();
+ 54a:	0e 94 36 02 	call	0x46c	; 0x46c <mostrarComandos>
+
+	sei();
+ 54e:	78 94       	sei
+ 550:	08 95       	ret
+
+00000552 <main>:
+/****************************************/
+// Main Function
+
+int main(void)
+{
+	setup();
+ 552:	0e 94 97 02 	call	0x52e	; 0x52e <setup>
+
+	while (1)
+	{
+		revisar_boton();
+ 556:	0e 94 03 01 	call	0x206	; 0x206 <revisar_boton>
+
+		LED_setModo(modo);
+ 55a:	80 91 c8 04 	lds	r24, 0x04C8	; 0x8004c8 <modo>
+ 55e:	0e 94 85 00 	call	0x10a	; 0x10a <LED_setModo>
+
+		switch (modo)
+ 562:	80 91 c8 04 	lds	r24, 0x04C8	; 0x8004c8 <modo>
+ 566:	81 30       	cpi	r24, 0x01	; 1
+ 568:	39 f0       	breq	.+14     	; 0x578 <main+0x26>
+ 56a:	18 f0       	brcs	.+6      	; 0x572 <main+0x20>
+ 56c:	82 30       	cpi	r24, 0x02	; 2
+ 56e:	39 f0       	breq	.+14     	; 0x57e <main+0x2c>
+ 570:	09 c0       	rjmp	.+18     	; 0x584 <main+0x32>
+		{
+			case MODO_MANUAL:
+				modo_manual();
+ 572:	0e 94 fa 01 	call	0x3f4	; 0x3f4 <modo_manual>
+			break;
+ 576:	ef cf       	rjmp	.-34     	; 0x556 <main+0x4>
+
+			case MODO_EEPROM:
+				modo_eeprom();
+ 578:	0e 94 30 02 	call	0x460	; 0x460 <modo_eeprom>
+			break;
+ 57c:	ec cf       	rjmp	.-40     	; 0x556 <main+0x4>
+
+			case MODO_ADAFRUIT:
+				modo_adafruit();
+ 57e:	0e 94 55 01 	call	0x2aa	; 0x2aa <modo_adafruit>
+			break;
+ 582:	e9 cf       	rjmp	.-46     	; 0x556 <main+0x4>
+
+			default:
+				modo = MODO_MANUAL;
+ 584:	10 92 c8 04 	sts	0x04C8, r1	; 0x8004c8 <modo>
+			break;
+ 588:	e6 cf       	rjmp	.-52     	; 0x556 <main+0x4>
+
+0000058a <PWM_init>:
+	// TIMER1
+	// D9  = PB1 = OC1A = Rotativo
+	// D10 = PB2 = OC1B = Brazo
+	// =====================================
+
+	DDRB |= (1 << PB1) | (1 << PB2);
+ 58a:	84 b1       	in	r24, 0x04	; 4
+ 58c:	86 60       	ori	r24, 0x06	; 6
+ 58e:	84 b9       	out	0x04, r24	; 4
+
+	TCCR1A = 0;
+ 590:	a0 e8       	ldi	r26, 0x80	; 128
+ 592:	b0 e0       	ldi	r27, 0x00	; 0
+ 594:	1c 92       	st	X, r1
+	TCCR1B = 0;
+ 596:	e1 e8       	ldi	r30, 0x81	; 129
+ 598:	f0 e0       	ldi	r31, 0x00	; 0
+ 59a:	10 82       	st	Z, r1
+
+	TCNT1 = 0;
+ 59c:	10 92 85 00 	sts	0x0085, r1	; 0x800085 <__TEXT_REGION_LENGTH__+0x7f8085>
+ 5a0:	10 92 84 00 	sts	0x0084, r1	; 0x800084 <__TEXT_REGION_LENGTH__+0x7f8084>
+
+	// Fast PWM TOP = ICR1
+	TCCR1A |= (1 << COM1A1);
+ 5a4:	8c 91       	ld	r24, X
+ 5a6:	80 68       	ori	r24, 0x80	; 128
+ 5a8:	8c 93       	st	X, r24
+	TCCR1A |= (1 << COM1B1);
+ 5aa:	8c 91       	ld	r24, X
+ 5ac:	80 62       	ori	r24, 0x20	; 32
+ 5ae:	8c 93       	st	X, r24
+
+	TCCR1A |= (1 << WGM11);
+ 5b0:	8c 91       	ld	r24, X
+ 5b2:	82 60       	ori	r24, 0x02	; 2
+ 5b4:	8c 93       	st	X, r24
+
+	TCCR1B |= (1 << WGM12);
+ 5b6:	80 81       	ld	r24, Z
+ 5b8:	88 60       	ori	r24, 0x08	; 8
+ 5ba:	80 83       	st	Z, r24
+	TCCR1B |= (1 << WGM13);
+ 5bc:	80 81       	ld	r24, Z
+ 5be:	80 61       	ori	r24, 0x10	; 16
+ 5c0:	80 83       	st	Z, r24
+
+	// Prescaler 8
+	TCCR1B |= (1 << CS11);
+ 5c2:	80 81       	ld	r24, Z
+ 5c4:	82 60       	ori	r24, 0x02	; 2
+ 5c6:	80 83       	st	Z, r24
+
+	// 20 ms
+	ICR1 = 39999;
+ 5c8:	8f e3       	ldi	r24, 0x3F	; 63
+ 5ca:	9c e9       	ldi	r25, 0x9C	; 156
+ 5cc:	90 93 87 00 	sts	0x0087, r25	; 0x800087 <__TEXT_REGION_LENGTH__+0x7f8087>
+ 5d0:	80 93 86 00 	sts	0x0086, r24	; 0x800086 <__TEXT_REGION_LENGTH__+0x7f8086>
+
+	// Posicion inicial centro
+	OCR1A = 3000;
+ 5d4:	88 eb       	ldi	r24, 0xB8	; 184
+ 5d6:	9b e0       	ldi	r25, 0x0B	; 11
+ 5d8:	90 93 89 00 	sts	0x0089, r25	; 0x800089 <__TEXT_REGION_LENGTH__+0x7f8089>
+ 5dc:	80 93 88 00 	sts	0x0088, r24	; 0x800088 <__TEXT_REGION_LENGTH__+0x7f8088>
+	OCR1B = 3000;
+ 5e0:	90 93 8b 00 	sts	0x008B, r25	; 0x80008b <__TEXT_REGION_LENGTH__+0x7f808b>
+ 5e4:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <__TEXT_REGION_LENGTH__+0x7f808a>
+	// TIMER2
+	// D11 = PB3 = OC2A = Articulacion
+	// D3  = PD3 = OC2B = Garra
+	// =====================================
+
+	DDRB |= (1 << PB3);
+ 5e8:	84 b1       	in	r24, 0x04	; 4
+ 5ea:	88 60       	ori	r24, 0x08	; 8
+ 5ec:	84 b9       	out	0x04, r24	; 4
+
+	DDRD |= (1 << PD3);
+ 5ee:	8a b1       	in	r24, 0x0a	; 10
+ 5f0:	88 60       	ori	r24, 0x08	; 8
+ 5f2:	8a b9       	out	0x0a, r24	; 10
+
+	TCCR2A = 0;
+ 5f4:	e0 eb       	ldi	r30, 0xB0	; 176
+ 5f6:	f0 e0       	ldi	r31, 0x00	; 0
+ 5f8:	10 82       	st	Z, r1
+	TCCR2B = 0;
+ 5fa:	a1 eb       	ldi	r26, 0xB1	; 177
+ 5fc:	b0 e0       	ldi	r27, 0x00	; 0
+ 5fe:	1c 92       	st	X, r1
+
+	TCNT2 = 0;
+ 600:	10 92 b2 00 	sts	0x00B2, r1	; 0x8000b2 <__TEXT_REGION_LENGTH__+0x7f80b2>
+
+	// Fast PWM
+	TCCR2A |= (1 << COM2A1);
+ 604:	80 81       	ld	r24, Z
+ 606:	80 68       	ori	r24, 0x80	; 128
+ 608:	80 83       	st	Z, r24
+	TCCR2A |= (1 << COM2B1);
+ 60a:	80 81       	ld	r24, Z
+ 60c:	80 62       	ori	r24, 0x20	; 32
+ 60e:	80 83       	st	Z, r24
+
+	TCCR2A |= (1 << WGM21);
+ 610:	80 81       	ld	r24, Z
+ 612:	82 60       	ori	r24, 0x02	; 2
+ 614:	80 83       	st	Z, r24
+	TCCR2A |= (1 << WGM20);
+ 616:	80 81       	ld	r24, Z
+ 618:	81 60       	ori	r24, 0x01	; 1
+ 61a:	80 83       	st	Z, r24
+
+	// Prescaler 1024
+	TCCR2B |= (1 << CS22);
+ 61c:	8c 91       	ld	r24, X
+ 61e:	84 60       	ori	r24, 0x04	; 4
+ 620:	8c 93       	st	X, r24
+	TCCR2B |= (1 << CS21);
+ 622:	8c 91       	ld	r24, X
+ 624:	82 60       	ori	r24, 0x02	; 2
+ 626:	8c 93       	st	X, r24
+	TCCR2B |= (1 << CS20);
+ 628:	8c 91       	ld	r24, X
+ 62a:	81 60       	ori	r24, 0x01	; 1
+ 62c:	8c 93       	st	X, r24
+
+	// Posicion inicial
+	OCR2A = 25;
+ 62e:	89 e1       	ldi	r24, 0x19	; 25
+ 630:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <__TEXT_REGION_LENGTH__+0x7f80b3>
+	OCR2B = 25;
+ 634:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <__TEXT_REGION_LENGTH__+0x7f80b4>
+ 638:	08 95       	ret
+
+0000063a <PWM_writeServo>:
+}
+
+void PWM_writeServo(uint8_t servo, uint16_t valor_adc)
+{
+ 63a:	0f 93       	push	r16
+ 63c:	1f 93       	push	r17
+	// =====================================
+	// ROTATIVO D9
+	// =====================================
+
+	if (servo == SERVO_1)
+ 63e:	81 30       	cpi	r24, 0x01	; 1
+ 640:	91 f4       	brne	.+36     	; 0x666 <PWM_writeServo+0x2c>
+	{
+		OCR1A = SERVO1_MIN +
+		((uint32_t)valor_adc *
+ 642:	9b 01       	movw	r18, r22
+ 644:	a0 ed       	ldi	r26, 0xD0	; 208
+ 646:	b7 e0       	ldi	r27, 0x07	; 7
+ 648:	0e 94 54 04 	call	0x8a8	; 0x8a8 <__umulhisi3>
+		(SERVO1_MAX - SERVO1_MIN)) / 1023;
+ 64c:	2f ef       	ldi	r18, 0xFF	; 255
+ 64e:	33 e0       	ldi	r19, 0x03	; 3
+ 650:	40 e0       	ldi	r20, 0x00	; 0
+ 652:	50 e0       	ldi	r21, 0x00	; 0
+ 654:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// ROTATIVO D9
+	// =====================================
+
+	if (servo == SERVO_1)
+	{
+		OCR1A = SERVO1_MIN +
+ 658:	20 53       	subi	r18, 0x30	; 48
+ 65a:	38 4f       	sbci	r19, 0xF8	; 248
+ 65c:	30 93 89 00 	sts	0x0089, r19	; 0x800089 <__TEXT_REGION_LENGTH__+0x7f8089>
+ 660:	20 93 88 00 	sts	0x0088, r18	; 0x800088 <__TEXT_REGION_LENGTH__+0x7f8088>
+ 664:	55 c0       	rjmp	.+170    	; 0x710 <PWM_writeServo+0xd6>
+
+	// =====================================
+	// BRAZO D10
+	// =====================================
+
+	else if (servo == SERVO_2)
+ 666:	82 30       	cpi	r24, 0x02	; 2
+ 668:	91 f4       	brne	.+36     	; 0x68e <PWM_writeServo+0x54>
+	{
+		OCR1B = SERVO2_MIN +
+		((uint32_t)valor_adc *
+ 66a:	9b 01       	movw	r18, r22
+ 66c:	ac ed       	ldi	r26, 0xDC	; 220
+ 66e:	b5 e0       	ldi	r27, 0x05	; 5
+ 670:	0e 94 54 04 	call	0x8a8	; 0x8a8 <__umulhisi3>
+		(SERVO2_MAX - SERVO2_MIN)) / 1023;
+ 674:	2f ef       	ldi	r18, 0xFF	; 255
+ 676:	33 e0       	ldi	r19, 0x03	; 3
+ 678:	40 e0       	ldi	r20, 0x00	; 0
+ 67a:	50 e0       	ldi	r21, 0x00	; 0
+ 67c:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// BRAZO D10
+	// =====================================
+
+	else if (servo == SERVO_2)
+	{
+		OCR1B = SERVO2_MIN +
+ 680:	24 52       	subi	r18, 0x24	; 36
+ 682:	3a 4f       	sbci	r19, 0xFA	; 250
+ 684:	30 93 8b 00 	sts	0x008B, r19	; 0x80008b <__TEXT_REGION_LENGTH__+0x7f808b>
+ 688:	20 93 8a 00 	sts	0x008A, r18	; 0x80008a <__TEXT_REGION_LENGTH__+0x7f808a>
+ 68c:	41 c0       	rjmp	.+130    	; 0x710 <PWM_writeServo+0xd6>
+
+	// =====================================
+	// ARTICULACION D11
+	// =====================================
+
+	else if (servo == SERVO_3)
+ 68e:	83 30       	cpi	r24, 0x03	; 3
+ 690:	39 f5       	brne	.+78     	; 0x6e0 <PWM_writeServo+0xa6>
+	{
+		OCR2A = SERVO3_MIN +
+		((uint32_t)valor_adc *
+ 692:	cb 01       	movw	r24, r22
+ 694:	a0 e0       	ldi	r26, 0x00	; 0
+ 696:	b0 e0       	ldi	r27, 0x00	; 0
+ 698:	ac 01       	movw	r20, r24
+ 69a:	bd 01       	movw	r22, r26
+ 69c:	44 0f       	add	r20, r20
+ 69e:	55 1f       	adc	r21, r21
+ 6a0:	66 1f       	adc	r22, r22
+ 6a2:	77 1f       	adc	r23, r23
+ 6a4:	44 0f       	add	r20, r20
+ 6a6:	55 1f       	adc	r21, r21
+ 6a8:	66 1f       	adc	r22, r22
+ 6aa:	77 1f       	adc	r23, r23
+ 6ac:	44 0f       	add	r20, r20
+ 6ae:	55 1f       	adc	r21, r21
+ 6b0:	66 1f       	adc	r22, r22
+ 6b2:	77 1f       	adc	r23, r23
+ 6b4:	8a 01       	movw	r16, r20
+ 6b6:	9b 01       	movw	r18, r22
+ 6b8:	08 1b       	sub	r16, r24
+ 6ba:	19 0b       	sbc	r17, r25
+ 6bc:	2a 0b       	sbc	r18, r26
+ 6be:	3b 0b       	sbc	r19, r27
+ 6c0:	c9 01       	movw	r24, r18
+ 6c2:	b8 01       	movw	r22, r16
+ 6c4:	66 0f       	add	r22, r22
+ 6c6:	77 1f       	adc	r23, r23
+ 6c8:	88 1f       	adc	r24, r24
+ 6ca:	99 1f       	adc	r25, r25
+		(SERVO3_MAX - SERVO3_MIN)) / 1023;
+ 6cc:	2f ef       	ldi	r18, 0xFF	; 255
+ 6ce:	33 e0       	ldi	r19, 0x03	; 3
+ 6d0:	40 e0       	ldi	r20, 0x00	; 0
+ 6d2:	50 e0       	ldi	r21, 0x00	; 0
+ 6d4:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// ARTICULACION D11
+	// =====================================
+
+	else if (servo == SERVO_3)
+	{
+		OCR2A = SERVO3_MIN +
+ 6d8:	2a 5e       	subi	r18, 0xEA	; 234
+ 6da:	20 93 b3 00 	sts	0x00B3, r18	; 0x8000b3 <__TEXT_REGION_LENGTH__+0x7f80b3>
+ 6de:	18 c0       	rjmp	.+48     	; 0x710 <PWM_writeServo+0xd6>
+
+	// =====================================
+	// GARRA D3
+	// =====================================
+
+	else if (servo == SERVO_4)
+ 6e0:	84 30       	cpi	r24, 0x04	; 4
+ 6e2:	b1 f4       	brne	.+44     	; 0x710 <PWM_writeServo+0xd6>
+	{
+		OCR2B = SERVO4_MIN +
+		((uint32_t)valor_adc *
+ 6e4:	cb 01       	movw	r24, r22
+ 6e6:	a0 e0       	ldi	r26, 0x00	; 0
+ 6e8:	b0 e0       	ldi	r27, 0x00	; 0
+ 6ea:	bc 01       	movw	r22, r24
+ 6ec:	cd 01       	movw	r24, r26
+ 6ee:	66 0f       	add	r22, r22
+ 6f0:	77 1f       	adc	r23, r23
+ 6f2:	88 1f       	adc	r24, r24
+ 6f4:	99 1f       	adc	r25, r25
+ 6f6:	66 0f       	add	r22, r22
+ 6f8:	77 1f       	adc	r23, r23
+ 6fa:	88 1f       	adc	r24, r24
+ 6fc:	99 1f       	adc	r25, r25
+		(SERVO4_MAX - SERVO4_MIN)) / 1023;
+ 6fe:	2f ef       	ldi	r18, 0xFF	; 255
+ 700:	33 e0       	ldi	r19, 0x03	; 3
+ 702:	40 e0       	ldi	r20, 0x00	; 0
+ 704:	50 e0       	ldi	r21, 0x00	; 0
+ 706:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// GARRA D3
+	// =====================================
+
+	else if (servo == SERVO_4)
+	{
+		OCR2B = SERVO4_MIN +
+ 70a:	25 5f       	subi	r18, 0xF5	; 245
+ 70c:	20 93 b4 00 	sts	0x00B4, r18	; 0x8000b4 <__TEXT_REGION_LENGTH__+0x7f80b4>
+		((uint32_t)valor_adc *
+		(SERVO4_MAX - SERVO4_MIN)) / 1023;
+	}
+}
+ 710:	1f 91       	pop	r17
+ 712:	0f 91       	pop	r16
+ 714:	08 95       	ret
+
+00000716 <PWM_writeServo8>:
+
+void PWM_writeServo8(uint8_t servo, uint8_t valor)
+{
+ 716:	0f 93       	push	r16
+ 718:	1f 93       	push	r17
+	// =====================================
+	// ROTATIVO D9
+	// =====================================
+
+	if (servo == SERVO_1)
+ 71a:	81 30       	cpi	r24, 0x01	; 1
+ 71c:	99 f4       	brne	.+38     	; 0x744 <PWM_writeServo8+0x2e>
+	{
+		OCR1A = SERVO1_MIN +
+		((uint32_t)valor *
+ 71e:	26 2f       	mov	r18, r22
+ 720:	30 e0       	ldi	r19, 0x00	; 0
+ 722:	a0 ed       	ldi	r26, 0xD0	; 208
+ 724:	b7 e0       	ldi	r27, 0x07	; 7
+ 726:	0e 94 54 04 	call	0x8a8	; 0x8a8 <__umulhisi3>
+		(SERVO1_MAX - SERVO1_MIN)) / 255;
+ 72a:	2f ef       	ldi	r18, 0xFF	; 255
+ 72c:	30 e0       	ldi	r19, 0x00	; 0
+ 72e:	40 e0       	ldi	r20, 0x00	; 0
+ 730:	50 e0       	ldi	r21, 0x00	; 0
+ 732:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// ROTATIVO D9
+	// =====================================
+
+	if (servo == SERVO_1)
+	{
+		OCR1A = SERVO1_MIN +
+ 736:	20 53       	subi	r18, 0x30	; 48
+ 738:	38 4f       	sbci	r19, 0xF8	; 248
+ 73a:	30 93 89 00 	sts	0x0089, r19	; 0x800089 <__TEXT_REGION_LENGTH__+0x7f8089>
+ 73e:	20 93 88 00 	sts	0x0088, r18	; 0x800088 <__TEXT_REGION_LENGTH__+0x7f8088>
+ 742:	58 c0       	rjmp	.+176    	; 0x7f4 <PWM_writeServo8+0xde>
+
+	// =====================================
+	// BRAZO D10
+	// =====================================
+
+	else if (servo == SERVO_2)
+ 744:	82 30       	cpi	r24, 0x02	; 2
+ 746:	99 f4       	brne	.+38     	; 0x76e <PWM_writeServo8+0x58>
+	{
+		OCR1B = SERVO2_MIN +
+		((uint32_t)valor *
+ 748:	26 2f       	mov	r18, r22
+ 74a:	30 e0       	ldi	r19, 0x00	; 0
+ 74c:	ac ed       	ldi	r26, 0xDC	; 220
+ 74e:	b5 e0       	ldi	r27, 0x05	; 5
+ 750:	0e 94 54 04 	call	0x8a8	; 0x8a8 <__umulhisi3>
+		(SERVO2_MAX - SERVO2_MIN)) / 255;
+ 754:	2f ef       	ldi	r18, 0xFF	; 255
+ 756:	30 e0       	ldi	r19, 0x00	; 0
+ 758:	40 e0       	ldi	r20, 0x00	; 0
+ 75a:	50 e0       	ldi	r21, 0x00	; 0
+ 75c:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// BRAZO D10
+	// =====================================
+
+	else if (servo == SERVO_2)
+	{
+		OCR1B = SERVO2_MIN +
+ 760:	24 52       	subi	r18, 0x24	; 36
+ 762:	3a 4f       	sbci	r19, 0xFA	; 250
+ 764:	30 93 8b 00 	sts	0x008B, r19	; 0x80008b <__TEXT_REGION_LENGTH__+0x7f808b>
+ 768:	20 93 8a 00 	sts	0x008A, r18	; 0x80008a <__TEXT_REGION_LENGTH__+0x7f808a>
+ 76c:	43 c0       	rjmp	.+134    	; 0x7f4 <PWM_writeServo8+0xde>
+
+	// =====================================
+	// ARTICULACION D11
+	// =====================================
+
+	else if (servo == SERVO_3)
+ 76e:	83 30       	cpi	r24, 0x03	; 3
+ 770:	41 f5       	brne	.+80     	; 0x7c2 <PWM_writeServo8+0xac>
+	{
+		OCR2A = SERVO3_MIN +
+		((uint32_t)valor *
+ 772:	86 2f       	mov	r24, r22
+ 774:	90 e0       	ldi	r25, 0x00	; 0
+ 776:	a0 e0       	ldi	r26, 0x00	; 0
+ 778:	b0 e0       	ldi	r27, 0x00	; 0
+ 77a:	ac 01       	movw	r20, r24
+ 77c:	bd 01       	movw	r22, r26
+ 77e:	44 0f       	add	r20, r20
+ 780:	55 1f       	adc	r21, r21
+ 782:	66 1f       	adc	r22, r22
+ 784:	77 1f       	adc	r23, r23
+ 786:	44 0f       	add	r20, r20
+ 788:	55 1f       	adc	r21, r21
+ 78a:	66 1f       	adc	r22, r22
+ 78c:	77 1f       	adc	r23, r23
+ 78e:	44 0f       	add	r20, r20
+ 790:	55 1f       	adc	r21, r21
+ 792:	66 1f       	adc	r22, r22
+ 794:	77 1f       	adc	r23, r23
+ 796:	8a 01       	movw	r16, r20
+ 798:	9b 01       	movw	r18, r22
+ 79a:	08 1b       	sub	r16, r24
+ 79c:	19 0b       	sbc	r17, r25
+ 79e:	2a 0b       	sbc	r18, r26
+ 7a0:	3b 0b       	sbc	r19, r27
+ 7a2:	c9 01       	movw	r24, r18
+ 7a4:	b8 01       	movw	r22, r16
+ 7a6:	66 0f       	add	r22, r22
+ 7a8:	77 1f       	adc	r23, r23
+ 7aa:	88 1f       	adc	r24, r24
+ 7ac:	99 1f       	adc	r25, r25
+		(SERVO3_MAX - SERVO3_MIN)) / 255;
+ 7ae:	2f ef       	ldi	r18, 0xFF	; 255
+ 7b0:	30 e0       	ldi	r19, 0x00	; 0
+ 7b2:	40 e0       	ldi	r20, 0x00	; 0
+ 7b4:	50 e0       	ldi	r21, 0x00	; 0
+ 7b6:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// ARTICULACION D11
+	// =====================================
+
+	else if (servo == SERVO_3)
+	{
+		OCR2A = SERVO3_MIN +
+ 7ba:	2a 5e       	subi	r18, 0xEA	; 234
+ 7bc:	20 93 b3 00 	sts	0x00B3, r18	; 0x8000b3 <__TEXT_REGION_LENGTH__+0x7f80b3>
+ 7c0:	19 c0       	rjmp	.+50     	; 0x7f4 <PWM_writeServo8+0xde>
+
+	// =====================================
+	// GARRA D3
+	// =====================================
+
+	else if (servo == SERVO_4)
+ 7c2:	84 30       	cpi	r24, 0x04	; 4
+ 7c4:	b9 f4       	brne	.+46     	; 0x7f4 <PWM_writeServo8+0xde>
+	{
+		OCR2B = SERVO4_MIN +
+		((uint32_t)valor *
+ 7c6:	86 2f       	mov	r24, r22
+ 7c8:	90 e0       	ldi	r25, 0x00	; 0
+ 7ca:	a0 e0       	ldi	r26, 0x00	; 0
+ 7cc:	b0 e0       	ldi	r27, 0x00	; 0
+ 7ce:	bc 01       	movw	r22, r24
+ 7d0:	cd 01       	movw	r24, r26
+ 7d2:	66 0f       	add	r22, r22
+ 7d4:	77 1f       	adc	r23, r23
+ 7d6:	88 1f       	adc	r24, r24
+ 7d8:	99 1f       	adc	r25, r25
+ 7da:	66 0f       	add	r22, r22
+ 7dc:	77 1f       	adc	r23, r23
+ 7de:	88 1f       	adc	r24, r24
+ 7e0:	99 1f       	adc	r25, r25
+		(SERVO4_MAX - SERVO4_MIN)) / 255;
+ 7e2:	2f ef       	ldi	r18, 0xFF	; 255
+ 7e4:	30 e0       	ldi	r19, 0x00	; 0
+ 7e6:	40 e0       	ldi	r20, 0x00	; 0
+ 7e8:	50 e0       	ldi	r21, 0x00	; 0
+ 7ea:	0e 94 32 04 	call	0x864	; 0x864 <__udivmodsi4>
+	// GARRA D3
+	// =====================================
+
+	else if (servo == SERVO_4)
+	{
+		OCR2B = SERVO4_MIN +
+ 7ee:	25 5f       	subi	r18, 0xF5	; 245
+ 7f0:	20 93 b4 00 	sts	0x00B4, r18	; 0x8000b4 <__TEXT_REGION_LENGTH__+0x7f80b4>
+		((uint32_t)valor *
+		(SERVO4_MAX - SERVO4_MIN)) / 255;
+	}
+ 7f4:	1f 91       	pop	r17
+ 7f6:	0f 91       	pop	r16
+ 7f8:	08 95       	ret
+
+000007fa <UART_init>:
+#include "uart.h"
+
+void UART_init(void)
+{
+	UBRR0H = (uint8_t)(MYUBRR >> 8);
+ 7fa:	10 92 c5 00 	sts	0x00C5, r1	; 0x8000c5 <__TEXT_REGION_LENGTH__+0x7f80c5>
+	UBRR0L = (uint8_t)(MYUBRR);
+ 7fe:	87 e6       	ldi	r24, 0x67	; 103
+ 800:	80 93 c4 00 	sts	0x00C4, r24	; 0x8000c4 <__TEXT_REGION_LENGTH__+0x7f80c4>
+
+	UCSR0B = (1 << RXEN0) | (1 << TXEN0);
+ 804:	88 e1       	ldi	r24, 0x18	; 24
+ 806:	80 93 c1 00 	sts	0x00C1, r24	; 0x8000c1 <__TEXT_REGION_LENGTH__+0x7f80c1>
+
+	UCSR0C = (1 << UCSZ01) | (1 << UCSZ00);
+ 80a:	86 e0       	ldi	r24, 0x06	; 6
+ 80c:	80 93 c2 00 	sts	0x00C2, r24	; 0x8000c2 <__TEXT_REGION_LENGTH__+0x7f80c2>
+ 810:	08 95       	ret
+
+00000812 <UART_writeChar>:
+}
+
+void UART_writeChar(char data)
+{
+	while (!(UCSR0A & (1 << UDRE0)));
+ 812:	90 91 c0 00 	lds	r25, 0x00C0	; 0x8000c0 <__TEXT_REGION_LENGTH__+0x7f80c0>
+ 816:	95 ff       	sbrs	r25, 5
+ 818:	fc cf       	rjmp	.-8      	; 0x812 <UART_writeChar>
+
+	UDR0 = data;
+ 81a:	80 93 c6 00 	sts	0x00C6, r24	; 0x8000c6 <__TEXT_REGION_LENGTH__+0x7f80c6>
+ 81e:	08 95       	ret
+
+00000820 <UART_writeText>:
+}
+
+void UART_writeText(char texto[])
+{
+ 820:	0f 93       	push	r16
+ 822:	1f 93       	push	r17
+ 824:	cf 93       	push	r28
+ 826:	8c 01       	movw	r16, r24
+	uint8_t i = 0;
+ 828:	c0 e0       	ldi	r28, 0x00	; 0
+
+	while (texto[i] != '\0')
+ 82a:	03 c0       	rjmp	.+6      	; 0x832 <UART_writeText+0x12>
+	{
+		UART_writeChar(texto[i]);
+ 82c:	0e 94 09 04 	call	0x812	; 0x812 <UART_writeChar>
+		i++;
+ 830:	cf 5f       	subi	r28, 0xFF	; 255
+
+void UART_writeText(char texto[])
+{
+	uint8_t i = 0;
+
+	while (texto[i] != '\0')
+ 832:	f8 01       	movw	r30, r16
+ 834:	ec 0f       	add	r30, r28
+ 836:	f1 1d       	adc	r31, r1
+ 838:	80 81       	ld	r24, Z
+ 83a:	81 11       	cpse	r24, r1
+ 83c:	f7 cf       	rjmp	.-18     	; 0x82c <UART_writeText+0xc>
+	{
+		UART_writeChar(texto[i]);
+		i++;
+	}
+}
+ 83e:	cf 91       	pop	r28
+ 840:	1f 91       	pop	r17
+ 842:	0f 91       	pop	r16
+ 844:	08 95       	ret
+
+00000846 <UART_available>:
+
+uint8_t UART_available(void)
+{
+	if (UCSR0A & (1 << RXC0))
+ 846:	80 91 c0 00 	lds	r24, 0x00C0	; 0x8000c0 <__TEXT_REGION_LENGTH__+0x7f80c0>
+ 84a:	88 23       	and	r24, r24
+ 84c:	14 f4       	brge	.+4      	; 0x852 <UART_available+0xc>
+	{
+		return 1;
+ 84e:	81 e0       	ldi	r24, 0x01	; 1
+ 850:	08 95       	ret
+	}
+	else
+	{
+		return 0;
+ 852:	80 e0       	ldi	r24, 0x00	; 0
+	}
+}
+ 854:	08 95       	ret
+
+00000856 <UART_readChar>:
+
+char UART_readChar(void)
+{
+	while (!(UCSR0A & (1 << RXC0)));
+ 856:	80 91 c0 00 	lds	r24, 0x00C0	; 0x8000c0 <__TEXT_REGION_LENGTH__+0x7f80c0>
+ 85a:	88 23       	and	r24, r24
+ 85c:	e4 f7       	brge	.-8      	; 0x856 <UART_readChar>
+
+	return UDR0;
+ 85e:	80 91 c6 00 	lds	r24, 0x00C6	; 0x8000c6 <__TEXT_REGION_LENGTH__+0x7f80c6>
+ 862:	08 95       	ret
+
+00000864 <__udivmodsi4>:
+ 864:	a1 e2       	ldi	r26, 0x21	; 33
+ 866:	1a 2e       	mov	r1, r26
+ 868:	aa 1b       	sub	r26, r26
+ 86a:	bb 1b       	sub	r27, r27
+ 86c:	fd 01       	movw	r30, r26
+ 86e:	0d c0       	rjmp	.+26     	; 0x88a <__udivmodsi4_ep>
+
+00000870 <__udivmodsi4_loop>:
+ 870:	aa 1f       	adc	r26, r26
+ 872:	bb 1f       	adc	r27, r27
+ 874:	ee 1f       	adc	r30, r30
+ 876:	ff 1f       	adc	r31, r31
+ 878:	a2 17       	cp	r26, r18
+ 87a:	b3 07       	cpc	r27, r19
+ 87c:	e4 07       	cpc	r30, r20
+ 87e:	f5 07       	cpc	r31, r21
+ 880:	20 f0       	brcs	.+8      	; 0x88a <__udivmodsi4_ep>
+ 882:	a2 1b       	sub	r26, r18
+ 884:	b3 0b       	sbc	r27, r19
+ 886:	e4 0b       	sbc	r30, r20
+ 888:	f5 0b       	sbc	r31, r21
+
+0000088a <__udivmodsi4_ep>:
+ 88a:	66 1f       	adc	r22, r22
+ 88c:	77 1f       	adc	r23, r23
+ 88e:	88 1f       	adc	r24, r24
+ 890:	99 1f       	adc	r25, r25
+ 892:	1a 94       	dec	r1
+ 894:	69 f7       	brne	.-38     	; 0x870 <__udivmodsi4_loop>
+ 896:	60 95       	com	r22
+ 898:	70 95       	com	r23
+ 89a:	80 95       	com	r24
+ 89c:	90 95       	com	r25
+ 89e:	9b 01       	movw	r18, r22
+ 8a0:	ac 01       	movw	r20, r24
+ 8a2:	bd 01       	movw	r22, r26
+ 8a4:	cf 01       	movw	r24, r30
+ 8a6:	08 95       	ret
+
+000008a8 <__umulhisi3>:
+ 8a8:	a2 9f       	mul	r26, r18
+ 8aa:	b0 01       	movw	r22, r0
+ 8ac:	b3 9f       	mul	r27, r19
+ 8ae:	c0 01       	movw	r24, r0
+ 8b0:	a3 9f       	mul	r26, r19
+ 8b2:	70 0d       	add	r23, r0
+ 8b4:	81 1d       	adc	r24, r1
+ 8b6:	11 24       	eor	r1, r1
+ 8b8:	91 1d       	adc	r25, r1
+ 8ba:	b2 9f       	mul	r27, r18
+ 8bc:	70 0d       	add	r23, r0
+ 8be:	81 1d       	adc	r24, r1
+ 8c0:	11 24       	eor	r1, r1
+ 8c2:	91 1d       	adc	r25, r1
+ 8c4:	08 95       	ret
+
+000008c6 <eeprom_read_byte>:
+ 8c6:	f9 99       	sbic	0x1f, 1	; 31
+ 8c8:	fe cf       	rjmp	.-4      	; 0x8c6 <eeprom_read_byte>
+ 8ca:	92 bd       	out	0x22, r25	; 34
+ 8cc:	81 bd       	out	0x21, r24	; 33
+ 8ce:	f8 9a       	sbi	0x1f, 0	; 31
+ 8d0:	99 27       	eor	r25, r25
+ 8d2:	80 b5       	in	r24, 0x20	; 32
+ 8d4:	08 95       	ret
+
+000008d6 <eeprom_read_word>:
+ 8d6:	a8 e1       	ldi	r26, 0x18	; 24
+ 8d8:	b0 e0       	ldi	r27, 0x00	; 0
+ 8da:	42 e0       	ldi	r20, 0x02	; 2
+ 8dc:	50 e0       	ldi	r21, 0x00	; 0
+ 8de:	0c 94 86 04 	jmp	0x90c	; 0x90c <eeprom_read_blraw>
+
+000008e2 <eeprom_write_byte>:
+ 8e2:	26 2f       	mov	r18, r22
+
+000008e4 <eeprom_write_r18>:
+ 8e4:	f9 99       	sbic	0x1f, 1	; 31
+ 8e6:	fe cf       	rjmp	.-4      	; 0x8e4 <eeprom_write_r18>
+ 8e8:	1f ba       	out	0x1f, r1	; 31
+ 8ea:	92 bd       	out	0x22, r25	; 34
+ 8ec:	81 bd       	out	0x21, r24	; 33
+ 8ee:	20 bd       	out	0x20, r18	; 32
+ 8f0:	0f b6       	in	r0, 0x3f	; 63
+ 8f2:	f8 94       	cli
+ 8f4:	fa 9a       	sbi	0x1f, 2	; 31
+ 8f6:	f9 9a       	sbi	0x1f, 1	; 31
+ 8f8:	0f be       	out	0x3f, r0	; 63
+ 8fa:	01 96       	adiw	r24, 0x01	; 1
+ 8fc:	08 95       	ret
+
+000008fe <eeprom_write_word>:
+ 8fe:	0e 94 71 04 	call	0x8e2	; 0x8e2 <eeprom_write_byte>
+ 902:	27 2f       	mov	r18, r23
+ 904:	0c 94 72 04 	jmp	0x8e4	; 0x8e4 <eeprom_write_r18>
+
+00000908 <eeprom_read_block>:
+ 908:	dc 01       	movw	r26, r24
+ 90a:	cb 01       	movw	r24, r22
+
+0000090c <eeprom_read_blraw>:
+ 90c:	fc 01       	movw	r30, r24
+ 90e:	f9 99       	sbic	0x1f, 1	; 31
+ 910:	fe cf       	rjmp	.-4      	; 0x90e <eeprom_read_blraw+0x2>
+ 912:	06 c0       	rjmp	.+12     	; 0x920 <eeprom_read_blraw+0x14>
+ 914:	f2 bd       	out	0x22, r31	; 34
+ 916:	e1 bd       	out	0x21, r30	; 33
+ 918:	f8 9a       	sbi	0x1f, 0	; 31
+ 91a:	31 96       	adiw	r30, 0x01	; 1
+ 91c:	00 b4       	in	r0, 0x20	; 32
+ 91e:	0d 92       	st	X+, r0
+ 920:	41 50       	subi	r20, 0x01	; 1
+ 922:	50 40       	sbci	r21, 0x00	; 0
+ 924:	b8 f7       	brcc	.-18     	; 0x914 <eeprom_read_blraw+0x8>
+ 926:	08 95       	ret
+
+00000928 <_exit>:
+ 928:	f8 94       	cli
+
+0000092a <__stop_program>:
+ 92a:	ff cf       	rjmp	.-2      	; 0x92a <__stop_program>
